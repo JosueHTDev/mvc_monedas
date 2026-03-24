@@ -1,0 +1,70 @@
+<div class="page">
+  <header class="topbar">
+    <h1>🪙 Colección Numismática</h1>
+    <div class="topbar-right">
+      <span>{{ auth.getUsuario()?.username }}</span>
+      <button (click)="logout()" class="btn-logout">Salir</button>
+    </div>
+  </header>
+
+  <div class="content">
+    <div class="actions-bar">
+      <h2>Monedas</h2>
+      <a routerLink="/moneda/nuevo" class="btn-primary">+ Nueva Moneda</a>
+    </div>
+
+    <div *ngIf="loading" class="info">Cargando...</div>
+    <div *ngIf="error"   class="alert-error">{{ error }}</div>
+
+    <div *ngIf="!loading && monedas.length === 0" class="info">No hay monedas registradas.</div>
+
+    <div class="table-wrapper" *ngIf="!loading && monedas.length > 0">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th><th>Nombre</th><th>País</th><th>Serie</th>
+            <th>Estado</th><th>Edición</th><th>Material</th><th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let m of monedas">
+            <td>{{ m.id }}</td>
+            <td>{{ m.nombre }}</td>
+            <td>{{ m.pais?.nombre }}</td>
+            <td>{{ m.serie?.nombre }}</td>
+            <td>{{ m.estado?.nombre }}</td>
+            <td>{{ m.edicion?.nombre }}</td>
+            <td>{{ m.material?.nombre }}</td>
+            <td class="actions">
+              <a [routerLink]="['/moneda/editar', m.id]" class="btn-edit">Editar</a>
+              <button (click)="eliminar(m.id!)" class="btn-delete">Eliminar</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<style>
+* { box-sizing:border-box; }
+.page { min-height:100vh; background:#f8fafc; font-family:sans-serif; }
+.topbar { display:flex; justify-content:space-between; align-items:center; background:#1e293b; color:#fff; padding:.8rem 1.5rem; }
+.topbar h1 { margin:0; font-size:1.2rem; }
+.topbar-right { display:flex; align-items:center; gap:1rem; font-size:.9rem; }
+.btn-logout { background:#ef4444; color:#fff; border:none; padding:.4rem .8rem; border-radius:6px; cursor:pointer; }
+.content { padding:1.5rem; }
+.actions-bar { display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; }
+.actions-bar h2 { margin:0; color:#1e293b; }
+.btn-primary { background:#3b82f6; color:#fff; padding:.5rem 1rem; border-radius:8px; text-decoration:none; font-size:.9rem; }
+.table-wrapper { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; background:#fff; border-radius:10px; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,.07); }
+th { background:#1e293b; color:#fff; padding:.75rem 1rem; text-align:left; font-size:.85rem; }
+td { padding:.7rem 1rem; border-bottom:1px solid #e2e8f0; font-size:.9rem; }
+tr:last-child td { border-bottom:none; }
+.actions { display:flex; gap:.5rem; }
+.btn-edit { background:#f59e0b; color:#fff; padding:.3rem .7rem; border-radius:6px; text-decoration:none; font-size:.82rem; }
+.btn-delete { background:#ef4444; color:#fff; border:none; padding:.3rem .7rem; border-radius:6px; cursor:pointer; font-size:.82rem; }
+.info { color:#64748b; padding:1rem; }
+.alert-error { background:#fee2e2; color:#b91c1c; padding:.75rem 1rem; border-radius:8px; margin-bottom:1rem; }
+</style>

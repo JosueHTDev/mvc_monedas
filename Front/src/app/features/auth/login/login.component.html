@@ -1,0 +1,35 @@
+<div class="login-wrapper">
+  <div class="login-card">
+    <h2>🪙 Numismática</h2>
+    <p class="subtitle">Ingresa tus credenciales</p>
+
+    <div *ngIf="error" class="alert alert-error">{{ error }}</div>
+
+    <div class="form-group">
+      <label>Usuario</label>
+      <input type="text" [(ngModel)]="username" placeholder="admin" />
+    </div>
+
+    <div class="form-group">
+      <label>Contraseña</label>
+      <input type="password" [(ngModel)]="password" placeholder="••••••••" />
+    </div>
+
+    <button (click)="login()" [disabled]="loading" class="btn-primary">
+      {{ loading ? 'Ingresando...' : 'Ingresar' }}
+    </button>
+  </div>
+</div>
+
+<style>
+.login-wrapper { display:flex; justify-content:center; align-items:center; min-height:100vh; background:#f0f4f8; }
+.login-card { background:#fff; padding:2rem; border-radius:12px; box-shadow:0 4px 20px rgba(0,0,0,.1); width:360px; }
+h2 { text-align:center; margin-bottom:.25rem; color:#1e293b; }
+.subtitle { text-align:center; color:#64748b; margin-bottom:1.5rem; font-size:.9rem; }
+.form-group { margin-bottom:1rem; }
+.form-group label { display:block; font-size:.85rem; font-weight:600; color:#334155; margin-bottom:.35rem; }
+.form-group input { width:100%; padding:.6rem .8rem; border:1px solid #cbd5e1; border-radius:8px; font-size:.95rem; box-sizing:border-box; }
+.btn-primary { width:100%; padding:.75rem; background:#3b82f6; color:#fff; border:none; border-radius:8px; font-size:1rem; cursor:pointer; margin-top:.5rem; }
+.btn-primary:disabled { opacity:.6; cursor:not-allowed; }
+.alert-error { background:#fee2e2; color:#b91c1c; padding:.6rem 1rem; border-radius:8px; margin-bottom:1rem; font-size:.9rem; }
+</style>
